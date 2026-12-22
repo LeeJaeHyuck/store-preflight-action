@@ -33,7 +33,7 @@ export const manifest = (appAttrs = '', body = '') =>
 
 export const XCODEPROJ = 'ios/App.xcodeproj/project.pbxproj';
 export const PBX = 'PRODUCT_BUNDLE_IDENTIFIER = "com.acme.shop";';
-export const GRADLE_OK = `plugins { id 'com.android.application' }\nandroid { defaultConfig { applicationId "com.acme.shop"\n targetSdkVersion 35\n versionCode 3\n versionName "1.2" } }\n`;
+export const GRADLE_OK = `plugins { id 'com.android.application' }\nandroid { defaultConfig { applicationId "com.acme.shop"\n targetSdkVersion 36\n versionCode 3\n versionName "1.2" } }\n`;
 export const INFO_OK = plist(
   '<key>CFBundleIdentifier</key><string>$(PRODUCT_BUNDLE_IDENTIFIER)</string><key>CFBundlePackageType</key><string>APPL</string><key>CFBundleShortVersionString</key><string>1.0</string><key>CFBundleVersion</key><string>1</string>',
 );

@@ -200,9 +200,9 @@ function targetSdk(ctx) {
     }
   }
   const expo = expoMajor(ctx);
-  if (expo && expo.major <= 52) {
-    out.push(make(expo.file, expo.line, 34, ` (Expo SDK ${expo.major} builds target API 34 or lower)`));
-    out[0].fix = `Upgrade to Expo SDK 53+, or set android.targetSdkVersion to ${MIN_TARGET_SDK} with expo-build-properties.`;
+  if (expo && expo.major <= 53) {
+    out.push(make(expo.file, expo.line, 35, ` (Expo SDK ${expo.major} builds target API 35 or lower)`));
+    out[0].fix = `Upgrade to Expo SDK 54+, or set android.targetSdkVersion to ${MIN_TARGET_SDK} with expo-build-properties.`;
   }
   return out;
 }

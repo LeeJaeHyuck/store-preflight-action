@@ -66,7 +66,7 @@ You get a summary comment on the pull request (updated in place on every push), 
 | `ios-permission-text` | high / medium | `NS*UsageDescription` is empty or a placeholder (high), or the generic `Allow $(PRODUCT_NAME) to access your camera` default (medium). Reads `Info.plist` and `app.json` `ios.infoPlist`. |
 | `ios-ats-arbitrary-loads` | medium | `NSAllowsArbitraryLoads` is `true`. |
 | `android-risky-permission` | high | `READ_SMS`, `SEND_SMS`, `RECEIVE_SMS`, call log permissions, `QUERY_ALL_PACKAGES`, `MANAGE_EXTERNAL_STORAGE`, `ACCESS_BACKGROUND_LOCATION`, `REQUEST_INSTALL_PACKAGES` in the manifest or Expo `android.permissions`. Honors `tools:node="remove"` and `blockedPermissions`. |
-| `android-target-sdk` | high | `targetSdkVersion` below 35 in Gradle (literals, `ext`, `gradle.properties`), `expo-build-properties`, or implied by Expo SDK 52 and older. |
+| `android-target-sdk` | high | `targetSdkVersion` below 36 in Gradle (literals, `ext`, `gradle.properties`), `expo-build-properties`, or implied by Expo SDK 53 and older. |
 | `android-debuggable` | critical | `android:debuggable="true"` in the main manifest, or `debuggable true` in the release build type. |
 | `android-cleartext-traffic` | medium | `usesCleartextTraffic="true"`, or `cleartextTrafficPermitted="true"` for non-local domains. `debug-overrides` and `src/debug` are ignored. |
 | `meta-placeholder` | medium | `TODO`, `FIXME`, `lorem ipsum`, `example.com`, `your-app-here` and similar in `app.json`, `eas.json`, `Info.plist`, `strings.xml` and `fastlane/metadata`. Comments and tests are skipped. |
@@ -80,7 +80,7 @@ Rules that cannot be decided statically are left out on purpose: a quiet tool ge
 ## Example output
 
 ```text
-StorePreflight 1.0.0 · platform: all · 23 ms
+StorePreflight 1.0.1 · platform: all · 23 ms
 
 CRITICAL android-debuggable  android/app/src/main/AndroidManifest.xml:3
   AndroidManifest.xml sets debuggable=true. Google Play rejects debuggable uploads and it exposes the app to inspection.
@@ -91,8 +91,8 @@ CRITICAL meta-secret  src/api.ts:1
   Fix: Revoke the credential, move it to a server, and rotate it.
 
 HIGH     android-target-sdk  android/app/build.gradle:4
-  targetSdkVersion 34 is below the Google Play minimum of 35. Updates targeting older API levels cannot be published.
-  Fix: Set targetSdkVersion to 35 or higher.
+  targetSdkVersion 35 is below the Google Play minimum of 36. Updates targeting older API levels cannot be published.
+  Fix: Set targetSdkVersion to 36 or higher.
 
 HIGH     ios-privacy-manifest-missing  ios/Shop/Store.swift:1
   Uses required-reason APIs (UserDefaults) but no PrivacyInfo.xcprivacy exists. App Store Connect rejects uploads that lack declared reasons (ITMS-91053).
@@ -129,7 +129,7 @@ Exit codes: `0` passed, `1` gate failed, `2` usage or runtime error. The CLI onl
 
 **Can I silence a rule?** Yes: `ignore: meta-localhost-url` or `ignore: "android/app/src/legacy/**"` (Action), `--ignore` (CLI).
 
-**What does the minimum `targetSdkVersion` track?** Google Play's current requirement for app updates, 35 at the time of writing. Google raises it yearly; the constant lives in `src/constants.js`.
+**What does the minimum `targetSdkVersion` track?** Google Play's current requirement for app updates, 36 at the time of writing. Google raises it yearly; the constant lives in `src/constants.js`.
 
 **Will it replace App Review?** No. It removes the cheap, mechanical rejections so reviewers only see real questions.
 

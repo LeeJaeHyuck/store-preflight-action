@@ -1,6 +1,6 @@
 {
   "name": "store-preflight-action",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Catch common App Store and Google Play rejection causes before you submit. Offline GitHub Action and CLI.",
   "type": "module",
   "bin": {

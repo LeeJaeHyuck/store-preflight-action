@@ -110,7 +110,7 @@ test('versions: Expo version, Info.plist keys and gradle versionCode/versionName
   assert.deepEqual(byRule(ios, 'meta-version').map((x) => x.message.split(' ')[0]).sort(), ['CFBundleShortVersionString', 'CFBundleVersion']);
   assert.equal(byRule(scan({ 'Other/Info.plist': plist('<key>Foo</key><string>bar</string>') }), 'meta-version').length, 0, 'non-bundle plists are skipped');
 
-  const gradle = scan({ 'app/build.gradle': "apply plugin: 'com.android.application'\nandroid { defaultConfig { applicationId 'com.acme.a'\n targetSdkVersion 35 } }" });
+  const gradle = scan({ 'app/build.gradle': "apply plugin: 'com.android.application'\nandroid { defaultConfig { applicationId 'com.acme.a'\n targetSdkVersion 36 } }" });
   assert.deepEqual(byRule(gradle, 'meta-version').map((x) => x.message.split(' ')[0]).sort(), ['versionCode', 'versionName']);
   assert.equal(byRule(scan({ 'build.gradle.kts': 'plugins {\n id("com.android.application") version "8.5.0" apply false\n}' }), 'meta-version').length, 0, 'root project only declares the plugin');
   assert.equal(byRule(scan({ 'lib/build.gradle': "apply plugin: 'com.android.library'" }), 'meta-version').length, 0);

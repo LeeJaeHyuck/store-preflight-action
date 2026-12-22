@@ -12,7 +12,7 @@ import { GRADLE_OK, manifest, project, scan } from './helpers.js';
 
 const aws = 'AK' + 'IA' + 'ABCDEFGHIJKLMNOP';
 const BAD = {
-  'android/app/build.gradle': GRADLE_OK.replace('targetSdkVersion 35', 'targetSdkVersion 33'), // high
+  'android/app/build.gradle': GRADLE_OK.replace('targetSdkVersion 36', 'targetSdkVersion 33'), // high
   'android/app/src/main/AndroidManifest.xml': manifest('', '<uses-permission android:name="android.permission.READ_SMS" />'), // high
   'src/a.ts': `const k = "${aws}";`, // critical
   'app.json': { expo: { name: 'App, v1: "x"', version: '1.0.0', description: 'TODO' } }, // medium

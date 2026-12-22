@@ -34,8 +34,8 @@ test('Expo android.permissions honours blockedPermissions and the android.permis
   assert.deepEqual(byRule(r, 'android-risky-permission').map((x) => x.message.split(' ')[0]).sort(), ['ACCESS_BACKGROUND_LOCATION', 'READ_SMS']);
 });
 
-test('targetSdkVersion below 35 is flagged for literals, ext variables and properties', () => {
-  const literal = scan({ [GRADLE]: GRADLE_OK.replace('targetSdkVersion 35', 'targetSdkVersion 34') });
+test('targetSdkVersion below 36 is flagged for literals, ext variables and properties', () => {
+  const literal = scan({ [GRADLE]: GRADLE_OK.replace('targetSdkVersion 36', 'targetSdkVersion 34') });
   const f = byRule(literal, 'android-target-sdk');
   assert.equal(f.length, 1);
   assert.equal(f[0].line, 3);
@@ -44,35 +44,35 @@ test('targetSdkVersion below 35 is flagged for literals, ext variables and prope
   assert.equal(byRule(kts, 'android-target-sdk').length, 1);
 
   const ext = scan({
-    [GRADLE]: GRADLE_OK.replace('targetSdkVersion 35', 'targetSdkVersion rootProject.ext.targetSdkVersion'),
-    'android/build.gradle': 'buildscript { ext { targetSdkVersion = 34 } }',
+    [GRADLE]: GRADLE_OK.replace('targetSdkVersion 36', 'targetSdkVersion rootProject.ext.targetSdkVersion'),
+    'android/build.gradle': 'buildscript { ext { targetSdkVersion = 35 } }',
   });
   assert.equal(byRule(ext, 'android-target-sdk').length, 1);
   assert.equal(byRule(ext, 'android-target-sdk')[0].file, 'android/build.gradle');
 });
 
-test('targetSdkVersion 35+ and gradle.properties override of an Expo default do not warn', () => {
+test('targetSdkVersion 36+ and gradle.properties override of an Expo default do not warn', () => {
   assert.deepEqual(ids(scan({ [GRADLE]: GRADLE_OK })), []);
   const r = scan({
-    [GRADLE]: GRADLE_OK.replace('targetSdkVersion 35', 'targetSdkVersion rootProject.ext.targetSdkVersion'),
-    'android/build.gradle': "ext { targetSdkVersion = Integer.parseInt(findProperty('android.targetSdkVersion') ?: '34') }",
-    'android/gradle.properties': 'android.targetSdkVersion=35\n',
+    [GRADLE]: GRADLE_OK.replace('targetSdkVersion 36', 'targetSdkVersion rootProject.ext.targetSdkVersion'),
+    'android/build.gradle': "ext { targetSdkVersion = Integer.parseInt(findProperty('android.targetSdkVersion') ?: '35') }",
+    'android/gradle.properties': 'android.targetSdkVersion=36\n',
   });
   assert.equal(byRule(r, 'android-target-sdk').length, 0);
 });
 
 test('Expo projects without an android folder: expo-build-properties and SDK version are used', () => {
-  const explicit = scan({ 'app.json': { expo: { version: '1.0.0', plugins: [['expo-build-properties', { android: { targetSdkVersion: 34 } }]] } }, 'package.json': { dependencies: { expo: '~51.0.0' } } });
+  const explicit = scan({ 'app.json': { expo: { version: '1.0.0', plugins: [['expo-build-properties', { android: { targetSdkVersion: 35 } }]] } }, 'package.json': { dependencies: { expo: '~52.0.0' } } });
   assert.equal(byRule(explicit, 'android-target-sdk').length, 1);
   assert.equal(byRule(explicit, 'android-target-sdk')[0].file, 'app.json');
 
-  const old = scan({ 'package.json': { dependencies: { expo: '~52.0.11' } } });
+  const old = scan({ 'package.json': { dependencies: { expo: '~53.0.11' } } });
   const f = byRule(old, 'android-target-sdk');
   assert.equal(f.length, 1);
-  assert.match(f[0].message, /Expo SDK 52/);
+  assert.match(f[0].message, /Expo SDK 53/);
 
-  assert.equal(byRule(scan({ 'package.json': { dependencies: { expo: '~53.0.0' } } }), 'android-target-sdk').length, 0);
-  const fixed = scan({ 'app.json': { expo: { version: '1', plugins: [['expo-build-properties', { android: { targetSdkVersion: 35 } }]] } }, 'package.json': { dependencies: { expo: '~52.0.0' } } });
+  assert.equal(byRule(scan({ 'package.json': { dependencies: { expo: '~54.0.0' } } }), 'android-target-sdk').length, 0);
+  const fixed = scan({ 'app.json': { expo: { version: '1', plugins: [['expo-build-properties', { android: { targetSdkVersion: 36 } }]] } }, 'package.json': { dependencies: { expo: '~53.0.0' } } });
   assert.equal(byRule(fixed, 'android-target-sdk').length, 0);
 });
 

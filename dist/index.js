@@ -5,7 +5,7 @@ import path3 from "node:path";
 // package.json
 var package_default = {
   name: "store-preflight-action",
-  version: "1.0.0",
+  version: "1.0.1",
   description: "Catch common App Store and Google Play rejection causes before you submit. Offline GitHub Action and CLI.",
   type: "module",
   bin: {
@@ -55,7 +55,7 @@ var package_default = {
 var SEVERITY_RANK = { critical: 4, high: 3, medium: 2, low: 1 };
 var FAIL_ON = ["none", "critical", "high", "medium"];
 var PLATFORMS = ["all", "ios", "android"];
-var MIN_TARGET_SDK = 35;
+var MIN_TARGET_SDK = 36;
 var COMMENT_MARKER = "<!-- store-preflight-action -->";
 var REPO_URL = "https://github.com/LeeJaeHyuck/store-preflight-action";
 
@@ -531,9 +531,9 @@ function targetSdk(ctx) {
     }
   }
   const expo = expoMajor(ctx);
-  if (expo && expo.major <= 52) {
-    out.push(make(expo.file, expo.line, 34, ` (Expo SDK ${expo.major} builds target API 34 or lower)`));
-    out[0].fix = `Upgrade to Expo SDK 53+, or set android.targetSdkVersion to ${MIN_TARGET_SDK} with expo-build-properties.`;
+  if (expo && expo.major <= 53) {
+    out.push(make(expo.file, expo.line, 35, ` (Expo SDK ${expo.major} builds target API 35 or lower)`));
+    out[0].fix = `Upgrade to Expo SDK 54+, or set android.targetSdkVersion to ${MIN_TARGET_SDK} with expo-build-properties.`;
   }
   return out;
 }

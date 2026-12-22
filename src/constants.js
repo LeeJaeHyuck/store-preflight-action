@@ -4,7 +4,7 @@ export const FAIL_ON = ['none', 'critical', 'high', 'medium'];
 export const PLATFORMS = ['all', 'ios', 'android'];
 
 /** Minimum targetSdkVersion Google Play accepts for app updates. */
-export const MIN_TARGET_SDK = 35;
+export const MIN_TARGET_SDK = 36;
 
 export const COMMENT_MARKER = '<!-- store-preflight-action -->';
 export const REPO_URL = 'https://github.com/LeeJaeHyuck/store-preflight-action';
