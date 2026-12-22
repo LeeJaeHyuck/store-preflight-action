@@ -1,0 +1,47 @@
+{
+  "name": "store-preflight-action",
+  "version": "1.0.0",
+  "description": "Catch common App Store and Google Play rejection causes before you submit. Offline GitHub Action and CLI.",
+  "type": "module",
+  "bin": {
+    "store-preflight": "dist/cli.js"
+  },
+  "files": [
+    "dist/cli.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test",
+    "build": "node scripts/build.mjs",
+    "check": "npm run typecheck && npm test && npm run build"
+  },
+  "keywords": [
+    "github-action",
+    "app-store",
+    "google-play",
+    "expo",
+    "react-native",
+    "ios",
+    "android"
+  ],
+  "author": "LeeJaeHyuck",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LeeJaeHyuck/store-preflight-action.git"
+  },
+  "homepage": "https://github.com/LeeJaeHyuck/store-preflight-action#readme",
+  "bugs": {
+    "url": "https://github.com/LeeJaeHyuck/store-preflight-action/issues"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.6.0"
+  }
+}

@@ -1,0 +1,23 @@
+name: Rule request
+description: Suggest a new rejection check
+labels: [enhancement]
+body:
+  - type: textarea
+    id: rejection
+    attributes:
+      label: The rejection
+      description: Which store, which policy or guideline, and what the rejection message says.
+    validations:
+      required: true
+  - type: textarea
+    id: detect
+    attributes:
+      label: How can it be detected statically?
+      description: Which file and which key, symbol or pattern. Rules must be offline and deterministic.
+    validations:
+      required: true
+  - type: textarea
+    id: clean
+    attributes:
+      label: What must not be flagged?
+      description: Valid setups that look similar. This keeps false positives down.
